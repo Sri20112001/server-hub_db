@@ -43,10 +43,10 @@ export function ProjectDetailsBody({
     setDeleteBusy(true);
     try {
       await api.deleteProject(project.id);
-      pushToast(`Ship "${project.name}" deleted from fleet.`);
+      pushToast(`Project "${project.name}" deleted.`);
       onBack();
     } catch (e) {
-      pushToast(e instanceof Error ? e.message : "Failed to delete ship", true);
+      pushToast(e instanceof Error ? e.message : "Failed to delete project", true);
     } finally {
       setDeleteBusy(false);
       setConfirmDeleteProject(false);
@@ -58,20 +58,20 @@ export function ProjectDetailsBody({
       <PageHeader
         className="mb-0"
         back={{ label: "Back", onClick: onBack }}
-        kicker="Ship manifest"
+        kicker="Project details"
         title={project.name}
         status={<StatusPill status={project.status} />}
       />
 
       {/* Manifest counts moved here from the summary drawer */}
       <div className="bg-white dark:bg-panel border border-line dark:border-edge rounded-card p-5 mt-5">
-        <Kicker>Manifest</Kicker>
+        <Kicker>Overview</Kicker>
         <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-3 gap-3">
           {([
-            ["Stations", d.services.length],
+            ["Services", d.services.length],
             // DEPLOY: launches are hidden while deploy surfaces are paused.
             // ["Launches", d.deployments.length],
-            ["Secrets sealed", d.secrets.length],
+            ["Secrets", d.secrets.length],
             ["Snapshots", d.backups.length],
           ] as Array<[string, number]>).map(([k, v]) => (
             <div
@@ -140,16 +140,16 @@ export function ProjectDetailsBody({
           onClose={() => setShowEdit(false)}
           onSaved={(saved) => {
             setShowEdit(false);
-            pushToast(`Ship "${saved.name}" refitted.`);
+            pushToast(`Project "${saved.name}" updated.`);
             onChanged();
           }}
         />
       )}
       {confirmDeleteProject && (
         <ConfirmModal
-          title={`Delete ship "${project.name}"?`}
-          body="This will remove the project registration from the fleet registry. Any running containers and project files on disk are preserved."
-          confirmLabel={deleteBusy ? "Deleting…" : "Delete ship"}
+          title={`Delete project "${project.name}"?`}
+          body="This will remove the project registration from ServerHub. Any running containers and project files on disk are preserved."
+          confirmLabel={deleteBusy ? "Deleting…" : "Delete project"}
           busy={deleteBusy}
           onClose={() => setConfirmDeleteProject(false)}
           onConfirm={() => void handleDeleteProject()}

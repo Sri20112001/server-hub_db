@@ -11,10 +11,10 @@ const DOT_COLOR: Record<FleetStatus, string> = {
 };
 
 const LABEL: Record<FleetStatus, string> = {
-  sailing: "Sailing",
-  choppy: "Choppy",
-  lost: "Lost signal",
-  docked: "Docked",
+  sailing: "Healthy",
+  choppy: "Degraded",
+  lost: "Down",
+  docked: "Stopped",
 };
 
 interface Props {

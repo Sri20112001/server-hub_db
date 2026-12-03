@@ -65,8 +65,8 @@ export function SettingsPage({ setOnline }: { setOnline: (v: boolean) => void })
 
       {c.confirmRestart && (
         <ConfirmModal
-          title="Fresh-start ServerHub?"
-          body="The bridge cannot restart itself from inside container space. Run the command below on the host instead — it has been copied to your clipboard."
+          title="Restart ServerHub?"
+          body="ServerHub cannot restart itself from inside its container. Run the command below on the host instead — it has been copied to your clipboard."
           confirmLabel="Copy command & close"
           onClose={() => c.setConfirmRestart(false)}
           onConfirm={() => {

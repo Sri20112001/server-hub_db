@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { ShipWheel } from "lucide-react";
+import { Server } from "lucide-react";
 import { useAuth, useUi } from "../../stores/store";
 import { Field } from "../../components/ui/Field";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
@@ -17,7 +17,7 @@ export function LoginPage() {
     e.preventDefault();
     try {
       await login(username.trim(), password);
-      pushToast("Welcome aboard, Captain.");
+      pushToast("Signed in.");
       nav("/", { replace: true });
     } catch {
       /* error shown inline via store */
@@ -29,17 +29,17 @@ export function LoginPage() {
       <div className="bg-white dark:bg-panel border border-line dark:border-edge rounded-card p-5 w-[400px] max-w-full">
         <div className="flex items-center gap-2 flex-wrap mb-1">
           <span className="w-[38px] h-[38px] rounded-full bg-accent-deep dark:bg-ember text-white dark:text-black flex items-center justify-center">
-            <ShipWheel size={20} />
+            <Server size={20} />
           </span>
           <div>
             <div className="font-head font-bold text-[20px]">ServerHub</div>
             <div className="text-[11px] font-semibold tracking-[0.08em] uppercase text-muted dark:text-fog">
-              Bridge console · sign in
+              Sign in
             </div>
           </div>
         </div>
         <p className="text-muted dark:text-fog text-[13px] my-3 mb-4">
-          One server. One captain. Identify yourself to take the helm.
+          Enter your credentials to access the dashboard.
         </p>
         <form onSubmit={submit} className="flex flex-col gap-4">
           <Field label="Username">
@@ -70,7 +70,7 @@ export function LoginPage() {
             type="submit"
             disabled={busy || !username || !password}
           >
-            {busy ? "Checking credentials…" : "Take the helm"}
+            {busy ? "Signing in…" : "Sign in"}
           </button>
         </form>
       </div>

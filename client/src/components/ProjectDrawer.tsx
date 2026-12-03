@@ -37,12 +37,12 @@ export function ProjectDrawer({
     setDeleteBusy(true);
     try {
       await api.deleteProject(project.id);
-      pushToast(`Ship "${project.name}" deleted from fleet.`);
+      pushToast(`Project "${project.name}" deleted.`);
       setConfirmDelete(false);
       onClose();
       onChanged();
     } catch (e) {
-      pushToast(e instanceof Error ? e.message : "Failed to delete ship", true);
+      pushToast(e instanceof Error ? e.message : "Failed to delete project", true);
     } finally {
       setDeleteBusy(false);
     }
@@ -67,7 +67,7 @@ export function ProjectDrawer({
       >
         <div className="flex items-center justify-between gap-4">
           <div>
-            <Kicker>Ship manifest</Kicker>
+            <Kicker>Project</Kicker>
             <h2 className="text-[24px] mt-1 text-ink dark:text-bone">{project.name}</h2>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -79,7 +79,7 @@ export function ProjectDrawer({
         </div>
 
         <div className="bg-white dark:bg-panel border border-line dark:border-edge rounded-card p-5 mt-4 shadow-sm">
-          <Kicker>Rigging</Kicker>
+          <Kicker>Configuration</Kicker>
           <div className="mt-2.5 flex flex-col gap-4">
             {facts.map(([k, v]) => (
               <div key={k} className="flex items-center justify-between gap-4 text-[13px]">
@@ -107,15 +107,15 @@ export function ProjectDrawer({
             className="inline-flex items-center justify-center gap-2 rounded-input text-[13px] font-medium px-4 py-2 cursor-pointer border border-brick/40 text-brick hover:bg-brick hover:text-white transition-colors w-full"
             onClick={() => setConfirmDelete(true)}
           >
-            <Trash2 size={13} /> Delete ship
+            <Trash2 size={13} /> Delete project
           </button>
         </div>
 
         {confirmDelete && (
           <ConfirmModal
-            title={`Delete ship "${project.name}"?`}
+            title={`Delete project "${project.name}"?`}
             body="This will remove the project registration from ServerHub. Underlying files and containers are kept intact."
-            confirmLabel={deleteBusy ? "Deleting…" : "Delete ship"}
+            confirmLabel={deleteBusy ? "Deleting…" : "Delete project"}
             busy={deleteBusy}
             onClose={() => setConfirmDelete(false)}
             onConfirm={handleDelete}

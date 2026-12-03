@@ -127,7 +127,7 @@ export function ShipCard({
                 dark ? "text-fog" : "text-muted"
               }`}
             >
-              Stations
+              Services
             </Text>
             <Text
               className={`font-mono text-[13px] ${dark ? "text-bone" : "text-ink"}`}
@@ -141,7 +141,7 @@ export function ShipCard({
                 dark ? "text-fog" : "text-muted"
               }`}
             >
-              Last launch
+              Last deployed
             </Text>
             <Text
               className={`font-mono text-[13px] ${dark ? "text-bone" : "text-ink"}`}

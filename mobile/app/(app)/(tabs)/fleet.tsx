@@ -51,26 +51,26 @@ export default function FleetScreen() {
 
   const FILTERS: { key: Filter; label: string; dot?: string }[] = [
     { key: "all", label: "All" },
-    { key: "sailing", label: "Sailing", dot: colors.moss },
-    { key: "choppy", label: "Choppy", dot: colors.statusAmber },
-    { key: "lost", label: "Lost", dot: colors.brick },
-    { key: "docked", label: "Docked", dot: colors.stone },
+    { key: "sailing", label: "Healthy", dot: colors.moss },
+    { key: "choppy", label: "Degraded", dot: colors.statusAmber },
+    { key: "lost", label: "Down", dot: colors.brick },
+    { key: "docked", label: "Stopped", dot: colors.stone },
   ];
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.abyss }}>
       <View className="px-4 pt-3 pb-2 border-b border-edge">
         <Text className="font-head font-bold text-[20px] text-bone mb-3">
-          Fleet
+          Projects
         </Text>
         <TextInput
           value={search}
           onChangeText={setSearch}
-          placeholder="Search ships…"
+          placeholder="Search projects…"
           placeholderTextColor={colors.fog}
           className="bg-emboss border border-edge rounded-input px-3 py-2.5 text-bone text-[13px] mb-3"
           style={{ fontFamily: "Inter_400Regular" }}
-          accessibilityLabel="Search ships"
+          accessibilityLabel="Search projects"
         />
         <View className="flex-row gap-2 flex-wrap">
           {FILTERS.map((f) => (
@@ -117,7 +117,7 @@ export default function FleetScreen() {
       {isError && (
         <View className="p-4">
           <ErrorState
-            message={error instanceof Error ? error.message : "Failed to load fleet"}
+            message={error instanceof Error ? error.message : "Failed to load projects"}
             onRetry={() => void refetch()}
             dark
           />

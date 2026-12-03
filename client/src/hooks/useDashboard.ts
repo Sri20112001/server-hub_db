@@ -128,7 +128,7 @@ export function useDashboard(setOnline: (v: boolean) => void) {
       const res = await api.importAllDiscovered();
       if (res.imported > 0) {
         pushToast(
-          `${res.imported} ship${res.imported === 1 ? "" : "s"} auto-registered with ${res.servicesAdded} station${res.servicesAdded === 1 ? "" : "s"}.`,
+          `${res.imported} project${res.imported === 1 ? "" : "s"} auto-registered with ${res.servicesAdded} service${res.servicesAdded === 1 ? "" : "s"}.`,
         );
         await load();
       }
@@ -211,13 +211,13 @@ export function useDashboard(setOnline: (v: boolean) => void) {
   }, [data]);
 
   const healthLine = useMemo(() => {
-    if (!data) return "Reading the waters…";
+    if (!data) return "Loading status…";
     const { healthy, degraded, down } = data.counts;
     if (down > 0)
-      return `${down} ship${down === 1 ? "" : "s"} flashing distress`;
-    if (degraded > 0) return "Choppy waters on one or more ships";
+      return `${down} project${down === 1 ? "" : "s"} down`;
+    if (degraded > 0) return `${degraded} project${degraded === 1 ? "" : "s"} degraded`;
     if (healthy > 0) return "All systems normal";
-    return "No ships reporting yet";
+    return "No projects reporting yet";
   }, [data]);
 
   const docked = useMemo(

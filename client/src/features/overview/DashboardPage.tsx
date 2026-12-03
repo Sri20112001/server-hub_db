@@ -3,11 +3,11 @@ import { useNavigate, useSearchParams } from "react-router";
 import {
   Activity,
   ArrowRight,
+  FolderGit2,
   Plus,
   Radar,
   Radio,
   RefreshCw,
-  Ship,
 } from "lucide-react";
 import { greeting, todayLong } from "../../lib/format";
 import { useAuth } from "../../stores/store";
@@ -87,7 +87,7 @@ export function DashboardPage({
         className=""
         title={
           <>
-            {greeting()}, {user?.username ?? "Captain"}.
+            {greeting()}, {user?.username ?? "Admin"}.
           </>
         }
         subtitle={
@@ -101,13 +101,13 @@ export function DashboardPage({
               className="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-input text-[13px] font-medium px-4 py-2 cursor-pointer border border-transparent whitespace-nowrap transition-colors duration-150 disabled:opacity-55 disabled:cursor-not-allowed bg-white dark:bg-panel border-line dark:border-edge text-ink dark:text-bone hover:bg-paper dark:hover:bg-emboss"
               onClick={() => void load()}
             >
-              <RefreshCw size={14} /> Run Diagnostics
+              <RefreshCw size={14} /> Refresh
             </button>
             <button
               className="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 rounded-input text-[13px] font-medium px-4 py-2 cursor-pointer border border-transparent whitespace-nowrap transition-colors duration-150 disabled:opacity-55 disabled:cursor-not-allowed bg-accent dark:bg-ember text-white dark:text-black hover:bg-accent-hover dark:hover:bg-ember-hover"
               onClick={() => setShowCreate(true)}
             >
-              <Plus size={14} /> New Dispatch
+              <Plus size={14} /> New Project
             </button>
           </div>
         }
@@ -121,8 +121,8 @@ export function DashboardPage({
           foot={
             <span>
               {data.dockerAvailable
-                ? "Shipyard connected"
-                : "Shipyard unreachable"}
+                ? "Docker connected"
+                : "Docker unavailable"}
             </span>
           }
           onClick={() => nav("/telemetry")}
@@ -145,19 +145,19 @@ export function DashboardPage({
         </StatShell>
 
         <StatShell
-          kicker="Fleet"
-          icon={<Ship size={15} />}
-          foot={<span>{data.counts.services} stations crewed</span>}
+          kicker="Projects"
+          icon={<FolderGit2 size={15} />}
+          foot={<span>{data.counts.services} services</span>}
         >
           <div className="flex items-center gap-2 flex-wrap items-baseline mt-2">
             <CountUp
               value={data.counts.projects}
               className="font-head text-[34px] font-bold"
             />
-            <span className="text-muted dark:text-fog">ships active</span>
+            <span className="text-muted dark:text-fog">projects</span>
           </div>
           <div className="text-muted dark:text-fog text-xs mt-1.5">
-            <CountUp value={docked} className="font-mono" /> idle in shipyard
+            <CountUp value={docked} className="font-mono" /> stopped
           </div>
         </StatShell>
 
@@ -191,25 +191,25 @@ export function DashboardPage({
         */}
 
         <StatShell
-          kicker="Fleet health"
+          kicker="Health"
           icon={<Radio size={15} />}
-          foot={<span>Heartbeat: 30s</span>}
+          foot={<span>Interval: 30s</span>}
         >
           <div className="flex flex-col gap-2 mt-2">
             <HealthRow
-              label="Sailing"
+              label="Healthy"
               count={data.counts.healthy}
-              tag="NOMINAL"
+              tag="OK"
               pip="bg-moss"
             />
             <HealthRow
-              label="Choppy"
+              label="Degraded"
               count={data.counts.degraded}
-              tag={data.counts.degraded ? "WATCH" : "CALM"}
+              tag={data.counts.degraded ? "WARN" : "OK"}
               pip="bg-status-amber"
             />
             <HealthRow
-              label="Lost signal"
+              label="Down"
               count={data.counts.down}
               tag={data.counts.down ? "ALERT" : "NONE"}
               pip="bg-brick"
@@ -218,14 +218,14 @@ export function DashboardPage({
         </StatShell>
       </div>
 
-      {/* fleet */}
+      {/* projects */}
       <div className="flex items-center justify-between gap-4 mt-8 mb-4">
         <div className="flex items-center gap-2 flex-wrap">
           <h2 className="font-head text-[22px] font-bold tracking-[-0.02em]">
-            Fleet
+            Projects
           </h2>
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] bg-tint dark:bg-emboss border border-line dark:border-edge text-ink dark:text-bone rounded-md px-2 py-[3px] whitespace-nowrap">
-            {data.projects.length} Active Units
+            {data.projects.length} Total
           </span>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -239,14 +239,14 @@ export function DashboardPage({
             className="inline-flex items-center gap-2 rounded-input font-medium cursor-pointer border border-transparent whitespace-nowrap transition-colors duration-150 disabled:opacity-55 disabled:cursor-not-allowed bg-white dark:bg-panel border-line dark:border-edge text-ink dark:text-bone hover:bg-paper dark:hover:bg-emboss px-3 py-1.5 text-xs"
             onClick={() => setShowCreate(true)}
           >
-            <Plus size={13} /> New Ship
+            <Plus size={13} /> New Project
           </button>
         </div>
       </div>
       {data.projects.length === 0 ? (
         <EmptyState
-          title="No ships in the fleet yet"
-          hint="Dispatch your first project to see it charted here."
+          title="No projects registered yet"
+          hint="Add a project or scan the server to get started."
         />
       ) : (
         <>
@@ -267,7 +267,7 @@ export function DashboardPage({
                 className="inline-flex items-center gap-2 rounded-input font-medium cursor-pointer border whitespace-nowrap transition-colors duration-150 bg-white dark:bg-panel border-line dark:border-edge text-ink dark:text-bone hover:bg-paper dark:hover:bg-emboss px-4 py-2 text-[13px]"
                 onClick={() => nav("/fleet")}
               >
-                View all {data.projects.length} ships <ArrowRight size={14} />
+                View all {data.projects.length} projects <ArrowRight size={14} />
               </button>
             </div>
           )}

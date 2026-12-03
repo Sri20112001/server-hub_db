@@ -29,7 +29,7 @@ export function ShipTable({
         <table className="w-full min-w-[760px] border-collapse text-[13px]">
           <thead>
             <tr>
-              {["", "Ship", "Status", "Environment", "Stations", "Last launch", "Commit"].map(
+              {["", "Project", "Status", "Environment", "Services", "Last deployed", "Commit"].map(
                 (h, i) => (
                   <th
                     key={h || i}
@@ -115,7 +115,7 @@ export function ShipTable({
         </table>
       </div>
       <div className="px-4 py-2.5 border-t border-line dark:border-edge">
-        <Kicker>{projects.length} ships shown</Kicker>
+        <Kicker>{projects.length} project{projects.length === 1 ? "" : "s"} shown</Kicker>
       </div>
     </div>
   );

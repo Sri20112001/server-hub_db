@@ -68,13 +68,13 @@ export function EditShipModal({
 
   return (
     <Modal onClose={onClose}>
-      <h3 className="text-[18px] mb-1">Refit “{project.name}”</h3>
+      <h3 className="text-[18px] mb-1">Edit “{project.name}”</h3>
       <p className="text-muted dark:text-fog text-[13px] mb-4">
-        Update the ship's manifest. Running containers and files on disk are
+        Update project settings. Running containers and files on disk are
         untouched.
       </p>
       <form onSubmit={submit} className="flex flex-col gap-4">
-        <Field label="Ship name">
+        <Field label="Project name">
           <input
             className={INPUT}
             value={name}
@@ -88,7 +88,7 @@ export function EditShipModal({
             className={INPUT}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="What does this vessel carry?"
+            placeholder="Short description of this project"
           />
         </Field>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

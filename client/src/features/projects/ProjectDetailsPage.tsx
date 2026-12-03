@@ -19,7 +19,7 @@ export function ProjectDetailsPage({ setOnline }: { setOnline: (v: boolean) => v
   const [project, setProject] = useState<Project | null>(null);
   const [missing, setMissing] = useState(false);
 
-  useDocumentTitle(project ? `${project.name}` : "Ship Details");
+  useDocumentTitle(project ? `${project.name}` : "Project Details");
 
   const reload = async () => {
     try {
@@ -47,7 +47,7 @@ export function ProjectDetailsPage({ setOnline }: { setOnline: (v: boolean) => v
   if (missing) {
     return (
       <Page width="default">
-        <EmptyState title="Ship not found" hint="It may have been deleted." />
+        <EmptyState title="Project not found" hint="It may have been deleted." />
         <div className="flex justify-center mt-4">
           <button
             className="inline-flex items-center gap-2 rounded-input text-[13px] font-medium px-4 py-2 cursor-pointer border border-transparent whitespace-nowrap bg-white dark:bg-panel border-line dark:border-edge text-ink dark:text-bone hover:bg-paper dark:hover:bg-emboss"

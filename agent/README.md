@@ -33,6 +33,24 @@ Run the included [`install.sh`](./install.sh) script on your Linux server. It au
 sudo ./install.sh -token="<your-token>" -url="http://<your-serverhub-host>:4000"
 ```
 
+## Windows Installer (Inno Setup)
+
+Build `serverhub-agent.exe` and compile [`setup.iss`](./setup.iss) with Inno Setup 6 (`ISCC.exe`) to produce `agent/dist/ServerHubAgentSetup.exe`:
+
+```powershell
+cd agent
+go build -ldflags="-s -w" -o serverhub-agent.exe .
+& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" setup.iss
+```
+
+Run `ServerHubAgentSetup.exe` interactively (it prompts for your ServerHub URL and Agent Token), or silently:
+
+```powershell
+.\dist\ServerHubAgentSetup.exe /VERYSILENT /URL="http://<your-serverhub-host>:4000" /TOKEN="<your-token>"
+```
+
+The installer saves configuration to `C:\Program Files\ServerHub Agent\.env`, registers an auto-start `ServerHubAgent` Scheduled Task running as `SYSTEM`, starts it immediately, and adds an uninstaller in Windows Apps & Features.
+
 ---
 
 ## Manual Install & Build

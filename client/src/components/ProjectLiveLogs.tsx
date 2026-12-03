@@ -14,8 +14,8 @@ export function ProjectLiveLogs({ d }: { d: ProjectDetails }) {
       </div>
       {d.services.filter((s) => s.containerName).length === 0 ? (
         <EmptyState
-          title="No loggable stations"
-          hint="Stations need a container name before their logs can stream."
+          title="No loggable services"
+          hint="Services need a container name before their logs can stream."
         />
       ) : (
         <>

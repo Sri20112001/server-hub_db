@@ -43,7 +43,7 @@ export function ShipCard({
           onOpen();
         }
       }}
-      aria-label={`Ship ${project.name}, ${fleetLabel[f]}`}
+      aria-label={`Project ${project.name}, ${fleetLabel[f]}`}
       className="group bg-white dark:bg-panel border border-line dark:border-edge rounded-card p-4 sm:p-5 cursor-pointer select-none
                  hover:border-accent dark:hover:border-ember hover:shadow-md hover:-translate-y-0.5
                  focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-ember focus-visible:ring-offset-2 dark:focus-visible:ring-offset-abyss
@@ -83,13 +83,13 @@ export function ShipCard({
       {/* Key facts */}
       <div className="grid grid-cols-2 gap-2 mt-3.5">
         <div className="bg-paper dark:bg-abyss border border-line dark:border-edge rounded-xl px-3 py-2">
-          <Kicker>Stations</Kicker>
+          <Kicker>Services</Kicker>
           <div className="font-mono text-[15px] font-semibold text-ink dark:text-bone mt-0.5">
             <CountUp value={services.length} />
           </div>
         </div>
         <div className="bg-paper dark:bg-abyss border border-line dark:border-edge rounded-xl px-3 py-2">
-          <Kicker>Last launch</Kicker>
+          <Kicker>Last deployed</Kicker>
           <div className="font-mono text-[13px] text-ink dark:text-bone mt-1 truncate">
             {last ? timeAgo(last.startedAt) : "—"}
           </div>
@@ -99,7 +99,7 @@ export function ShipCard({
       {/* Services */}
       <div className="flex items-center gap-1.5 flex-wrap mt-3">
         {services.length === 0 && (
-          <span className="text-muted dark:text-fog text-xs">No stations charted</span>
+          <span className="text-muted dark:text-fog text-xs">No services configured</span>
         )}
         {services.slice(0, 3).map((s) => (
           <span

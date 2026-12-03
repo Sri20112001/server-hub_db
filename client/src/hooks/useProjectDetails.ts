@@ -61,7 +61,7 @@ export function useProjectDetails(project: Project, onChanged: () => void) {
           setBackups(b);
         }
       } catch {
-        if (alive) pushToast("Could not load ship details", true);
+        if (alive) pushToast("Could not load project details", true);
       }
     })();
     return () => {
@@ -74,9 +74,9 @@ export function useProjectDetails(project: Project, onChanged: () => void) {
     try {
       await api.projectAction(project.id, action, action !== "start");
       pushToast(
-        action === "start" ? `“${project.name}” waking up.` :
-        action === "stop" ? `“${project.name}” taking a nap.` :
-        `“${project.name}” fresh-started.`,
+        action === "start" ? `“${project.name}” started.` :
+        action === "stop" ? `“${project.name}” stopped.` :
+        `“${project.name}” restarted.`,
       );
       setPending(null);
       onChanged();
@@ -91,8 +91,8 @@ export function useProjectDetails(project: Project, onChanged: () => void) {
     setBusy(true);
     try {
       const res = await api.deploy(project.id);
-      pushToast(`Dispatch launched for “${project.name}”.`);
-      setProgress({ id: res.operationId, title: `Dispatching ${project.name}` });
+      pushToast(`Deployment started for “${project.name}”.`);
+      setProgress({ id: res.operationId, title: `Deploying ${project.name}` });
       onChanged();
       void refreshLists();
     } catch (e) {
@@ -106,7 +106,7 @@ export function useProjectDetails(project: Project, onChanged: () => void) {
     setBusy(true);
     try {
       const res = await api.rollback(project.id, d.id);
-      pushToast(`Rolling back to ${(d.commitSha ?? "").slice(0, 7)} — dispatch running.`);
+      pushToast(`Rolling back to ${(d.commitSha ?? "").slice(0, 7)}…`);
       setPendingRollback(null);
       setProgress({ id: res.operationId, title: `Rolling back ${project.name}` });
       onChanged();

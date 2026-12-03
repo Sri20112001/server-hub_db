@@ -107,7 +107,7 @@ export default function SettingsScreen() {
         <SectionHeader title="Account" />
         <View className="bg-panel border-t border-b border-edge">
           <SettingRow
-            label="Captain"
+            label="Account"
             hint={user ? `${user.username} · ${user.role}` : "Signed in"}
             right={
               <TouchableOpacity
@@ -294,7 +294,7 @@ export default function SettingsScreen() {
             <View>
               <Text className="text-bone text-[14px]">Audit Logs</Text>
               <Text className="text-fog text-[12px] mt-0.5">
-                Append-only captain actions and deployment history
+                Append-only user actions and deployment history
               </Text>
             </View>
             <ArrowRight size={16} color={colors.fog} />

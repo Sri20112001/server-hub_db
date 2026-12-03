@@ -15,7 +15,7 @@ export function ProjectRigging({ project }: { project: Project }) {
 
   return (
     <div className="bg-white dark:bg-panel border border-line dark:border-edge rounded-card p-5 mt-4">
-      <Kicker>Rigging</Kicker>
+      <Kicker>Configuration</Kicker>
       <div className="mt-2.5 flex flex-col gap-4">
         {facts.map(([k, v]) => (
           <div key={k} className="flex items-center justify-between gap-4 text-[13px]">

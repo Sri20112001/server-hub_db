@@ -22,18 +22,18 @@ type BulkAction = "start" | "stop" | "restart";
 
 const STATUS_OPTIONS = [
   { value: "all", label: "All statuses" },
-  { value: "sailing", label: "Sailing" },
-  { value: "choppy", label: "Choppy" },
-  { value: "lost", label: "Lost signal" },
-  { value: "docked", label: "Docked" },
+  { value: "sailing", label: "Healthy" },
+  { value: "choppy", label: "Degraded" },
+  { value: "lost", label: "Down" },
+  { value: "docked", label: "Stopped" },
 ];
 
 const SORT_OPTIONS = [
   { value: "name-asc", label: "Name A → Z" },
   { value: "name-desc", label: "Name Z → A" },
   { value: "status", label: "Status" },
-  { value: "stations-desc", label: "Most stations" },
-  { value: "launch-desc", label: "Recently launched" },
+  { value: "stations-desc", label: "Most services" },
+  { value: "launch-desc", label: "Recently deployed" },
 ];
 
 const STATUS_RANK: Record<FleetStatus, number> = {
@@ -48,7 +48,7 @@ const STATUS_RANK: Record<FleetStatus, number> = {
 // details drawer as the dashboard preview. Tick entries to run one lifecycle
 // action across many ships at once.
 export function FleetPage({ setOnline }: { setOnline: (v: boolean) => void }) {
-  useDocumentTitle("Fleet Registry");
+  useDocumentTitle("Projects");
   const pushToast = useUi((s) => s.pushToast);
   const [params, setParams] = useSearchParams();
   const nav = useNavigate();
@@ -169,7 +169,7 @@ export function FleetPage({ setOnline }: { setOnline: (v: boolean) => void }) {
       const verb = action === "start" ? "started" : action === "stop" ? "stopped" : "restarted";
       pushToast(
         r.failed === 0
-          ? `${r.succeeded} ship${r.succeeded === 1 ? "" : "s"} ${verb}.`
+          ? `${r.succeeded} project${r.succeeded === 1 ? "" : "s"} ${verb}.`
           : `${r.succeeded}/${r.succeeded + r.failed} ${verb} — ${r.failed} failed.`,
         r.failed > 0,
       );
@@ -195,7 +195,7 @@ export function FleetPage({ setOnline }: { setOnline: (v: boolean) => void }) {
           /* continue deleting other projects */
         }
       }
-      pushToast(`Deleted ${count} ship${count === 1 ? "" : "s"} from fleet.`);
+      pushToast(`Deleted ${count} project${count === 1 ? "" : "s"}.`);
       setPicked(new Set());
       setConfirmBulkDelete(false);
       await load();
@@ -217,10 +217,10 @@ export function FleetPage({ setOnline }: { setOnline: (v: boolean) => void }) {
       <PageHeader
         className="mb-5"
         back={{ label: "Dashboard", onClick: () => nav("/") }}
-        title="Fleet registry"
+        title="Projects"
         subtitle={
           <Kicker>
-            {filtered.length} of {data.projects.length} ships
+            {filtered.length} of {data.projects.length} projects
           </Kicker>
         }
       />
@@ -228,7 +228,7 @@ export function FleetPage({ setOnline }: { setOnline: (v: boolean) => void }) {
       <RegistryToolbar
         search={q}
         onSearch={setQ}
-        placeholder="Filter ships by name, repo or environment…"
+        placeholder="Filter projects by name, repo or environment…"
         status={status}
         onStatus={setStatus}
         statusOptions={STATUS_OPTIONS}
@@ -242,7 +242,7 @@ export function FleetPage({ setOnline }: { setOnline: (v: boolean) => void }) {
       {picked.size > 0 && (
         <div className="sticky top-16 z-30 bg-white dark:bg-panel border border-line dark:border-edge rounded-card px-4 py-3 mt-1 mb-4 flex items-center gap-2 flex-wrap shadow-chrome">
           <span className="font-mono text-[13px] text-ink dark:text-bone font-medium">
-            {picked.size} ship{picked.size === 1 ? "" : "s"} picked
+            {picked.size} project{picked.size === 1 ? "" : "s"} selected
           </span>
           <span className="flex-1" />
           <button
@@ -250,14 +250,14 @@ export function FleetPage({ setOnline }: { setOnline: (v: boolean) => void }) {
             disabled={bulkBusy}
             onClick={() => void runBulk("start", false)}
           >
-            <Play size={12} /> Wake all
+            <Play size={12} /> Start all
           </button>
           <button
             className="inline-flex items-center gap-2 rounded-input font-medium cursor-pointer whitespace-nowrap transition-colors duration-150 disabled:opacity-55 disabled:cursor-not-allowed bg-white dark:bg-panel border border-line dark:border-edge text-ink dark:text-bone hover:bg-paper dark:hover:bg-emboss px-3 py-1.5 text-xs"
             disabled={bulkBusy}
             onClick={() => setPendingBulk("stop")}
           >
-            <Power size={12} /> Nap all
+            <Power size={12} /> Stop all
           </button>
           <button
             className="inline-flex items-center gap-2 rounded-input font-medium cursor-pointer whitespace-nowrap transition-colors duration-150 disabled:opacity-55 disabled:cursor-not-allowed bg-white dark:bg-panel border border-line dark:border-edge text-ink dark:text-bone hover:bg-paper dark:hover:bg-emboss px-3 py-1.5 text-xs"
@@ -286,7 +286,7 @@ export function FleetPage({ setOnline }: { setOnline: (v: boolean) => void }) {
       <div>
         {filtered.length === 0 ? (
           <EmptyState
-            title={data.projects.length === 0 ? "No ships in the fleet yet" : "No ships match"}
+            title={data.projects.length === 0 ? "No projects registered yet" : "No matching projects"}
             hint={
               data.projects.length === 0
                 ? "New Docker finds auto-register on dashboard load."
@@ -351,9 +351,9 @@ export function FleetPage({ setOnline }: { setOnline: (v: boolean) => void }) {
 
       {pendingBulk && (
         <ConfirmModal
-          title={pendingBulk === "stop" ? `Nap ${picked.size} ships?` : `Restart ${picked.size} ships?`}
-          body={`This will ${pendingBulk} every picked ship: ${pickedShips.map((p) => p.name).join(", ")}. Expect blackouts on running traffic.`}
-          confirmLabel={pendingBulk === "stop" ? "Nap them" : "Restart them"}
+          title={pendingBulk === "stop" ? `Stop ${picked.size} projects?` : `Restart ${picked.size} projects?`}
+          body={`This will ${pendingBulk} the selected projects: ${pickedShips.map((p) => p.name).join(", ")}. Running traffic may be interrupted.`}
+          confirmLabel={pendingBulk === "stop" ? "Stop all" : "Restart all"}
           busy={bulkBusy}
           onClose={() => setPendingBulk(null)}
           onConfirm={() => void runBulk(pendingBulk, true)}
@@ -362,9 +362,9 @@ export function FleetPage({ setOnline }: { setOnline: (v: boolean) => void }) {
 
       {confirmBulkDelete && (
         <ConfirmModal
-          title={`Delete ${picked.size} ship${picked.size === 1 ? "" : "s"}?`}
-          body={`This will remove ${pickedShips.map((p) => p.name).join(", ")} from the ServerHub fleet registry. Local files and running containers are kept.`}
-          confirmLabel={bulkBusy ? "Deleting…" : "Delete ships"}
+          title={`Delete ${picked.size} project${picked.size === 1 ? "" : "s"}?`}
+          body={`This will remove ${pickedShips.map((p) => p.name).join(", ")} from ServerHub. Local files and running containers are preserved.`}
+          confirmLabel={bulkBusy ? "Deleting…" : "Delete projects"}
           busy={bulkBusy}
           onClose={() => setConfirmBulkDelete(false)}
           onConfirm={() => void runBulkDelete()}

@@ -10,13 +10,13 @@ export function ProjectConfirmModals({ d, projectName }: { d: ProjectDetails; pr
     <>
       {d.pending && (
         <ConfirmModal
-          title={d.pending === "stop" ? `Nap “${projectName}”?` : `Fresh-start “${projectName}”?`}
+          title={d.pending === "stop" ? `Stop “${projectName}”?` : `Restart “${projectName}”?`}
           body={
             d.pending === "stop"
-              ? "This stops every container in the ship. Traffic goes dark until you wake it up."
-              : "This restarts every container in the ship. Expect a brief blackout."
+              ? "This stops all containers in this project until started again."
+              : "This restarts all containers in this project. Brief downtime may occur."
           }
-          confirmLabel={d.pending === "stop" ? "Nap it" : "Fresh-start it"}
+          confirmLabel={d.pending === "stop" ? "Stop" : "Restart"}
           busy={d.busy}
           onClose={() => d.setPending(null)}
           onConfirm={() => void d.runLifecycle(d.pending ?? "stop")}

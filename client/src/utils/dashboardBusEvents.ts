@@ -43,10 +43,10 @@ export function handleBusEvent(ev: BusEvent, pushToast: PushToast, reload: () =>
     case "project.stop":
     case "project.restart":
       if (d.ok) {
-        pushToast(`Ship ${str(d.action)}: ${str(d.project)}.`);
+        pushToast(`Project ${str(d.action)}: ${str(d.project)}.`);
         reload();
       } else if (str(d.detail)) {
-        pushToast(`Ship ${str(d.action)} failed: ${str(d.detail)}.`, true);
+        pushToast(`Project ${str(d.action)} failed: ${str(d.detail)}.`, true);
       }
       break;
     case "gateway.reloaded":
@@ -58,7 +58,7 @@ export function handleBusEvent(ev: BusEvent, pushToast: PushToast, reload: () =>
       );
       break;
     case "discovery.completed":
-      pushToast(`“${str(d.project)}” joined the fleet.`);
+      pushToast(`“${str(d.project)}” imported.`);
       reload();
       break;
     case "backup.created":

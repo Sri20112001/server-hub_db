@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
-import { Cog } from "lucide-react-native";
+import { Server } from "lucide-react-native";
 import { useAuthStore } from "../../src/stores/authStore";
 import { colors } from "../../src/theme/colors";
 
@@ -44,20 +44,20 @@ export default function LoginScreen() {
           {/* Logo / header */}
           <View className="items-center mb-8">
             <View className="w-14 h-14 rounded-full bg-ember items-center justify-center mb-4">
-              <Cog size={28} color={colors.abyss} />
+              <Server size={28} color={colors.abyss} />
             </View>
             <Text className="font-head font-bold text-[28px] text-bone">
               ServerHub
             </Text>
             <Text className="font-mono text-[11px] uppercase tracking-widest text-fog mt-1">
-              Bridge console · sign in
+              Sign in
             </Text>
           </View>
 
           {/* Card */}
           <View className="bg-panel border border-edge rounded-card p-5">
             <Text className="text-fog text-[13px] mb-5">
-              One server. One captain. Identify yourself to take the helm.
+              Enter your credentials to access your server dashboard.
             </Text>
 
             {/* Username */}
@@ -119,7 +119,7 @@ export default function LoginScreen() {
                   className="text-black font-medium text-[13px]"
                   style={{ fontFamily: "Inter_500Medium" }}
                 >
-                  Take the helm
+                  Sign in
                 </Text>
               )}
             </TouchableOpacity>

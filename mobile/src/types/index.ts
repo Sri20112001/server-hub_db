@@ -242,8 +242,8 @@ export function toFleetStatus(raw: string | undefined): FleetStatus {
 }
 
 export const fleetLabel: Record<FleetStatus, string> = {
-  sailing: "Sailing",
-  choppy: "Choppy",
-  lost: "Lost signal",
-  docked: "Docked",
+  sailing: "Healthy",
+  choppy: "Degraded",
+  lost: "Down",
+  docked: "Stopped",
 };

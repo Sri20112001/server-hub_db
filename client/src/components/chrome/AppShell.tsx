@@ -1,32 +1,40 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router";
 import {
   Activity,
   AlertTriangle,
   BarChart2,
   BellRing,
+  Check,
   Database,
+  FolderGit2,
   LayoutGrid,
-  Rocket,
   Search,
   Server,
-  Ship,
   SlidersHorizontal,
   X,
 } from "lucide-react";
 import { useUi } from "../../stores/store";
 import { useTheme } from "../../lib/useTheme";
-import { NetworkStatusWidget, DeckMenu } from "../SystemDeck";
+import { DeckMenu } from "../SystemDeck";
 import { Brand } from "./Brand";
 import { CommandPalette } from "./CommandPalette";
 
 /* ---------- app shell ---------- */
 
-export function AppShell({ online }: { online: boolean }) {
+export function AppShell({ online: _online }: { online: boolean }) {
   const nav = useNavigate();
   const loc = useLocation();
   const { theme, setTheme } = useTheme();
   const { toasts, dismissToast, paletteOpen, setPaletteOpen } = useUi();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const fn = (e: KeyboardEvent) => {
@@ -44,14 +52,40 @@ export function AppShell({ online }: { online: boolean }) {
   };
 
   const dockBtn = (active: boolean) =>
-    `relative w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shrink-0 bg-transparent border-0 cursor-pointer hover:bg-paper dark:hover:bg-emboss hover:text-ink dark:hover:text-bone transition-all ${
-      active ? "text-ink dark:text-bone" : "text-muted dark:text-fog"
+    `relative px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full flex flex-col items-center justify-center gap-0.5 shrink-0 bg-transparent border-0 cursor-pointer hover:bg-paper dark:hover:bg-emboss hover:text-ink dark:hover:text-bone transition-all ${
+      active
+        ? "text-accent-deep dark:text-ember bg-paper/80 dark:bg-emboss/80"
+        : "text-muted dark:text-fog"
     }`;
+
+  const navGroups = [
+    [
+      { path: "/", label: "Home", title: "Dashboard", icon: LayoutGrid, exact: true },
+      { path: "/fleet", label: "Projects", title: "Projects", icon: FolderGit2, exact: false },
+      { path: "/servers", label: "Servers", title: "Servers", icon: Server, exact: false },
+      { path: "/databases", label: "Databases", title: "Databases", icon: Database, exact: true },
+    ],
+    [
+      { path: "/telemetry", label: "Telemetry", title: "Telemetry", icon: Activity, exact: true },
+      { path: "/monitoring", label: "Monitor", title: "Monitoring", icon: BarChart2, exact: true },
+      { path: "/alerts", label: "Alerts", title: "Alerts", icon: AlertTriangle, exact: true },
+      { path: "/alert-rules", label: "Rules", title: "Alert Rules", icon: BellRing, exact: true },
+    ],
+    [
+      { path: "/settings", label: "Settings", title: "Settings", icon: SlidersHorizontal, exact: true },
+    ],
+  ];
 
   return (
     <>
-      {/* Unified top bar — flexible layout prevents collisions across mobile, tablet, and desktop */}
-      <header className="fixed top-0 inset-x-0 z-40 pointer-events-none px-3 sm:px-6 pt-3 sm:pt-4">
+      {/* Unified top bar — frosted backdrop appears on scroll so content never collides with floating controls */}
+      <header
+        className={`fixed top-0 inset-x-0 z-40 px-3 sm:px-6 py-2.5 sm:py-3 border-b transition-colors duration-200 ${
+          scrolled
+            ? "bg-paper/85 dark:bg-abyss/85 backdrop-blur-md border-line/80 dark:border-edge/80 shadow-sm"
+            : "bg-transparent border-transparent pointer-events-none"
+        }`}
+      >
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand */}
           <div className="pointer-events-auto flex items-center shrink-0">
@@ -63,12 +97,12 @@ export function AppShell({ online }: { online: boolean }) {
             <button
               className="bg-white dark:bg-panel border border-line dark:border-edge rounded-full shadow-chrome flex items-center justify-center sm:justify-between gap-2 h-9 sm:h-[42px] px-2.5 sm:px-4 w-9 sm:w-auto max-w-full text-muted dark:text-fog text-[13px] cursor-pointer hover:border-accent dark:hover:border-ember transition-all"
               onClick={() => setPaletteOpen(true)}
-              aria-label="Search ships, pages, and actions"
+              aria-label="Search projects, pages, and actions"
               title="Search (⌘K)"
             >
               <div className="flex items-center justify-center gap-2 min-w-0">
                 <Search size={15} className="shrink-0" />
-                <span className="truncate hidden sm:inline">Search ships, actions…</span>
+                <span className="truncate hidden sm:inline">Search projects, actions…</span>
               </div>
 
               <span className="hidden md:flex items-center justify-center font-mono text-[11px] bg-paper dark:bg-abyss border border-line dark:border-edge rounded-md px-2 py-0.5 text-muted dark:text-fog shrink-0 ml-2">
@@ -77,9 +111,8 @@ export function AppShell({ online }: { online: boolean }) {
             </button>
           </div>
 
-          {/* System status & account */}
+          {/* Account & theme */}
           <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <NetworkStatusWidget serverOnline={online} />
             <DeckMenu theme={theme} setTheme={setTheme} />
           </div>
         </div>
@@ -88,108 +121,39 @@ export function AppShell({ online }: { online: boolean }) {
       <Outlet />
 
       <nav
-        className="bg-white/95 dark:bg-panel/95 backdrop-blur-md border border-line dark:border-edge rounded-full shadow-chrome fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 sm:gap-1 px-1.5 sm:px-3 py-1.5 sm:py-2 max-w-[calc(100vw-1rem)] overflow-x-auto [padding-bottom:calc(0.375rem+env(safe-area-inset-bottom,0px))] sm:[padding-bottom:calc(0.5rem+env(safe-area-inset-bottom,0px))] scrollbar-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+        className="bg-white/95 dark:bg-panel/95 backdrop-blur-md border border-line dark:border-edge rounded-full shadow-chrome fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-0.5 sm:gap-1 px-2 sm:px-3 py-1.5 max-w-[calc(100vw-1rem)] overflow-x-auto [padding-bottom:calc(0.375rem+env(safe-area-inset-bottom,0px))] sm:[padding-bottom:calc(0.375rem+env(safe-area-inset-bottom,0px))] scrollbar-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
         aria-label="Primary"
       >
-        <button
-          className={dockBtn(loc.pathname === "/")}
-          title="Dashboard"
-          aria-label="Dashboard"
-          onClick={() => onDock("/")}
-        >
-          <LayoutGrid className="w-4 h-4 sm:w-5 sm:h-5" />
-          {loc.pathname === "/" && (
-            <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent dark:bg-ember" />
-          )}
-        </button>
-        <button
-          className={dockBtn(loc.pathname.startsWith("/servers"))}
-          title="Servers"
-          aria-label="Servers"
-          onClick={() => onDock("/servers")}
-        >
-          <Server className="w-4 h-4 sm:w-5 sm:h-5" />
-          {loc.pathname.startsWith("/servers") && (
-            <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent dark:bg-ember" />
-          )}
-        </button>
-        <button
-          className={dockBtn(loc.pathname === "/alerts")}
-          title="Alerts"
-          aria-label="Alerts"
-          onClick={() => onDock("/alerts")}
-        >
-          <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5" />
-          {loc.pathname === "/alerts" && (
-            <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent dark:bg-ember" />
-          )}
-        </button>
-        <button
-          className={dockBtn(loc.pathname === "/alert-rules")}
-          title="Alert Rules"
-          aria-label="Alert Rules"
-          onClick={() => onDock("/alert-rules")}
-        >
-          <BellRing className="w-4 h-4 sm:w-5 sm:h-5" />
-          {loc.pathname === "/alert-rules" && (
-            <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent dark:bg-ember" />
-          )}
-        </button>
-        <button
-          className={dockBtn(loc.pathname === "/fleet")}
-          title="Fleet"
-          aria-label="Fleet"
-          onClick={() => onDock("/fleet")}
-        >
-          <Ship className="w-4 h-4 sm:w-5 sm:h-5" />
-          {loc.pathname === "/fleet" && (
-            <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent dark:bg-ember" />
-          )}
-        </button>
-        <button
-          className={dockBtn(loc.pathname === "/databases")}
-          title="Databases"
-          aria-label="Databases"
-          onClick={() => onDock("/databases")}
-        >
-          <Database className="w-4 h-4 sm:w-5 sm:h-5" />
-          {loc.pathname === "/databases" && (
-            <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent dark:bg-ember" />
-          )}
-        </button>
-        <button
-          className={dockBtn(loc.pathname === "/telemetry")}
-          title="Telemetry"
-          aria-label="Telemetry"
-          onClick={() => onDock("/telemetry")}
-        >
-          <Activity className="w-4 h-4 sm:w-5 sm:h-5" />
-          {loc.pathname === "/telemetry" && (
-            <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent dark:bg-ember" />
-          )}
-        </button>
-        <button
-          className={dockBtn(loc.pathname === "/monitoring")}
-          title="Monitoring"
-          aria-label="Monitoring"
-          onClick={() => onDock("/monitoring")}
-        >
-          <BarChart2 className="w-4 h-4 sm:w-5 sm:h-5" />
-          {loc.pathname === "/monitoring" && (
-            <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent dark:bg-ember" />
-          )}
-        </button>
-        <button
-          className={dockBtn(loc.pathname === "/settings")}
-          title="Settings"
-          aria-label="Settings"
-          onClick={() => onDock("/settings")}
-        >
-          <SlidersHorizontal className="w-4 h-4 sm:w-5 sm:h-5" />
-          {loc.pathname === "/settings" && (
-            <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent dark:bg-ember" />
-          )}
-        </button>
+        {navGroups.map((group, gi) => (
+          <div key={gi} className="flex items-center gap-0.5 sm:gap-1 shrink-0">
+            {gi > 0 && (
+              <span
+                className="w-px h-5 bg-line dark:bg-edge mx-0.5 sm:mx-1 shrink-0"
+                aria-hidden="true"
+              />
+            )}
+            {group.map((item) => {
+              const Icon = item.icon;
+              const active = item.exact
+                ? loc.pathname === item.path
+                : loc.pathname.startsWith(item.path);
+              return (
+                <button
+                  key={item.path}
+                  className={dockBtn(active)}
+                  title={item.title}
+                  aria-label={item.title}
+                  onClick={() => onDock(item.path)}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span className="text-[10px] leading-none font-medium whitespace-nowrap">
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ))}
       </nav>
 
       {paletteOpen && <CommandPalette onClose={() => setPaletteOpen(false)} />}
@@ -204,7 +168,7 @@ export function AppShell({ online }: { online: boolean }) {
                 : "bg-ink dark:bg-bone text-paper dark:text-ink"
             }`}
           >
-            {t.bad ? <X size={14} /> : <Rocket size={14} />}
+            {t.bad ? <X size={14} /> : <Check size={14} />}
             <span>{t.text}</span>
             <button
               onClick={() => dismissToast(t.id)}

@@ -17,7 +17,7 @@ export interface UseDocumentTitleOptions {
   withSuffix?: boolean;
 }
 
-const DEFAULT_TITLE = "ServerHub — Bridge Console";
+const DEFAULT_TITLE = "ServerHub";
 const DEFAULT_SUFFIX = "ServerHub";
 
 /**

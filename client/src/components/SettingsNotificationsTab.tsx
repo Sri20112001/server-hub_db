@@ -14,20 +14,20 @@ export function SettingsNotificationsTab({ c }: { c: SettingsController }) {
       <section className="bg-white dark:bg-panel border border-line dark:border-edge rounded-card p-5 shadow-sm">
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
-            <h2 className="text-lg font-semibold text-ink dark:text-bone">Client Alerts & Signals</h2>
-            <p className="text-muted dark:text-fog text-[13px]">In-browser toast notifications for events while you are at the helm.</p>
+            <h2 className="text-lg font-semibold text-ink dark:text-bone">Browser Notifications</h2>
+            <p className="text-muted dark:text-fog text-[13px]">In-browser toast notifications for live events.</p>
           </div>
           <BellRing size={18} className="text-muted dark:text-fog" />
         </div>
         <AlertRow
           title="Deployment finished"
-          hint="Toast upon successful container ship launch"
+          hint="Toast when a container deployment finishes"
           on={c.alerts.deployFinished}
           onFlip={() => c.flip("deployFinished")}
         />
         <AlertRow
           title="Health state changed"
-          hint="Toast if a ship or node turns Choppy or Lost signal"
+          hint="Toast if a project or server becomes degraded or down"
           on={c.alerts.healthChanged}
           onFlip={() => c.flip("healthChanged")}
         />
@@ -43,8 +43,8 @@ export function SettingsNotificationsTab({ c }: { c: SettingsController }) {
       <section className="bg-white dark:bg-panel border border-line dark:border-edge rounded-card p-5 shadow-sm">
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
-            <h2 className="text-lg font-semibold text-ink dark:text-bone">Server-Side Notification Dispatch</h2>
-            <p className="text-muted dark:text-fog text-[13px]">Automated dispatches to Telegram, Email (SMTP), and mobile push on failure events — no browser required.</p>
+            <h2 className="text-lg font-semibold text-ink dark:text-bone">Server-Side Notifications</h2>
+            <p className="text-muted dark:text-fog text-[13px]">Automated alerts to Telegram, Email (SMTP), and mobile push on failure events.</p>
           </div>
           {notify && (
             <Toggle checked={notify.enabled} onChange={() => c.patchNotify({ enabled: !notify.enabled })} label="Notifications master switch" />
@@ -58,7 +58,7 @@ export function SettingsNotificationsTab({ c }: { c: SettingsController }) {
               <div className="text-xs uppercase font-mono text-muted dark:text-fog mb-1 tracking-wider">Trigger Events</div>
               <AlertRow
                 title="Deploy failed"
-                hint="Ping on failed container dispatches"
+                hint="Alert on failed container deployments"
                 on={notify.events.deployFailed}
                 onFlip={() => c.patchNotify({ events: { ...notify.events, deployFailed: !notify.events.deployFailed } })}
               />
@@ -76,7 +76,7 @@ export function SettingsNotificationsTab({ c }: { c: SettingsController }) {
               />
               <AlertRow
                 title="Project action failed"
-                hint="Ping on failed wake/nap/restart"
+                hint="Alert on failed start/stop/restart actions"
                 on={notify.events.projectFailed}
                 onFlip={() => c.patchNotify({ events: { ...notify.events, projectFailed: !notify.events.projectFailed } })}
                 last

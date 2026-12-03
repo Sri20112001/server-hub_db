@@ -4,8 +4,7 @@ import { View, Text } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   House,
-  Sailboat,
-  LayoutGrid,
+  Layers,
   Rocket,
   Server,
   AlertTriangle,
@@ -114,16 +113,7 @@ export default function TabsLayout() {
         name="fleet"
         options={{
           tabBarIcon: ({ focused }) => (
-            <TabIcon icon={Sailboat} label="Fleet" focused={focused} />
-          ),
-          tabBarAccessibilityLabel: "Fleet",
-        }}
-      />
-      <Tabs.Screen
-        name="projects"
-        options={{
-          tabBarIcon: ({ focused }) => (
-            <TabIcon icon={LayoutGrid} label="Projects" focused={focused} />
+            <TabIcon icon={Layers} label="Projects" focused={focused} />
           ),
           tabBarAccessibilityLabel: "Projects",
         }}

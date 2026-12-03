@@ -11,7 +11,6 @@ import {
   LayoutGrid,
   Radar,
   Server,
-  Ship,
   SlidersHorizontal,
 } from "lucide-react";
 import { api } from "../../lib/api";
@@ -42,8 +41,8 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         run: () => nav("/"),
       },
       {
-        icon: <Ship size={15} />,
-        title: "View all ships",
+        icon: <FolderGit2 size={15} />,
+        title: "View all projects",
         sub: "page",
         run: () => nav("/fleet"),
       },
@@ -103,7 +102,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
       },
       {
         icon: <Radar size={15} />,
-        title: "Scan shipyard",
+        title: "Scan projects",
         sub: "action",
         run: () => nav("/?scan=1"),
       },
@@ -111,7 +110,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
     const ships = projects.map((p) => ({
       icon: <FolderGit2 size={15} />,
       title: p.name,
-      sub: "open ship",
+      sub: "open project",
       run: () => nav(`/?project=${p.id}`),
     }));
     const all = [...pages, ...ships];
@@ -141,7 +140,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         <input
           autoFocus
           className="w-full outline-none text-[15px] px-5 py-4 border-x-0 border-t-0 border-b border-line dark:border-edge bg-white dark:bg-panel text-ink dark:text-bone"
-          placeholder="Search ships, pages, actions…"
+          placeholder="Search projects, pages, actions…"
           value={q}
           onChange={(e) => {
             setQ(e.target.value);
@@ -163,7 +162,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         <div className="max-h-[50dvh] sm:max-h-[320px] overflow-y-auto p-2">
           {items.length === 0 && (
             <div className="p-4 text-muted dark:text-fog text-[13px]">
-              Nothing on this heading.
+              No matching results.
             </div>
           )}
           {items.map((item, i) => (

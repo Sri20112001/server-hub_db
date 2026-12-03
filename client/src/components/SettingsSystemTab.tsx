@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Kicker } from "./ui/Kicker";
 import { fmtUptime } from "../lib/format";
+import { useNetwork } from "../lib/useNetwork";
 import type { SettingsController } from "../hooks/useSettings";
 import {
   DEFAULT_TELEMETRY_PREFS,
@@ -28,6 +29,7 @@ import { useTelemetryPrefs } from "../hooks/useTelemetryPrefs";
 // interactive telemetry & live polling configuration, threshold alerting engine, and the version card.
 export function SettingsSystemTab({ c }: { c: SettingsController }) {
   const info = c.info;
+  const network = useNetwork();
   const { prefs, updatePrefs } = useTelemetryPrefs();
 
   const handleIntervalChange = (val: number) => {
@@ -127,13 +129,39 @@ export function SettingsSystemTab({ c }: { c: SettingsController }) {
             <div className="font-mono text-[13px] mt-1.5 text-ink dark:text-bone font-medium">{info ? fmtUptime(info.uptimeSec) : "—"}</div>
           </div>
           <div className="bg-paper dark:bg-abyss border border-line dark:border-edge rounded-xl px-4 py-3.5">
-            <Kicker>Fleet Census</Kicker>
+            <Kicker>Projects</Kicker>
             <div className="font-mono text-[13px] mt-1.5 truncate text-ink dark:text-bone font-medium">
               {info
-                ? `${info.projects} ships · ${info.services} stations · ${
+                ? `${info.projects} projects · ${info.services} services · ${
                     info.runningContainers < 0 ? "?" : info.runningContainers
                   } running`
                 : "—"}
+            </div>
+          </div>
+          <div className="bg-paper dark:bg-abyss border border-line dark:border-edge rounded-xl px-4 py-3.5 sm:col-span-2">
+            <div className="flex items-center justify-between gap-4">
+              <Kicker>Client Connection</Kicker>
+              <span className={`font-mono text-[11px] font-semibold ${network.online ? "text-moss" : "text-brick"}`}>
+                {network.online ? "Connected" : "Offline"}
+              </span>
+            </div>
+            <div className="mt-2 grid grid-cols-3 gap-3 font-mono text-[12px]">
+              <div>
+                <div className="text-[10px] text-muted dark:text-fog uppercase">Network</div>
+                <div className="text-ink dark:text-bone font-medium mt-0.5">{network.label}</div>
+              </div>
+              <div>
+                <div className="text-[10px] text-muted dark:text-fog uppercase">Latency</div>
+                <div className="text-ink dark:text-bone font-medium mt-0.5">
+                  {network.rtt ? `${network.rtt} ms` : "< 30 ms"}
+                </div>
+              </div>
+              <div>
+                <div className="text-[10px] text-muted dark:text-fog uppercase">Speed</div>
+                <div className="text-ink dark:text-bone font-medium mt-0.5">
+                  {network.downlink ? `${network.downlink} Mb/s` : "Broadband"}
+                </div>
+              </div>
             </div>
           </div>
         </div>

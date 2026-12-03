@@ -191,7 +191,7 @@ export function ContainerFileExplorerModal({
                   setContainer(e.target.value);
                   setLoading(true);
                 }}
-                aria-label="Station container"
+                aria-label="Service container"
               >
                 {candidates.map((s) => (
                   <option key={s.id} value={s.containerName}>

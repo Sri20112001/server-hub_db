@@ -56,10 +56,10 @@ export function SubOrbitalFeed({
         <div className="flex items-center gap-2 flex-wrap">
           <Terminal size={18} className="text-accent-deep dark:text-ember" />
           <h2 className="font-head text-[18px] font-bold tracking-[-0.02em]">
-            Sub-orbital Feed
+            Activity Log
           </h2>
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] bg-tint dark:bg-emboss border border-line dark:border-edge text-ink dark:text-bone rounded-md px-2 py-[3px] whitespace-nowrap">
-            LIVE TTY
+            LIVE
           </span>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -82,7 +82,7 @@ export function SubOrbitalFeed({
       >
         {feed.length === 0 ? (
           <span className="text-muted dark:text-fog">
-            — silence on the bus —
+            No recent activity.
           </span>
         ) : (
           feed.map((line, i) => <FeedLine key={i} line={line} />)

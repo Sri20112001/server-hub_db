@@ -15,8 +15,8 @@ export function SettingsDangerTab({ c }: { c: SettingsController }) {
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-4 p-4 rounded-xl border border-brick/30 bg-brick/5 dark:bg-brick/10 flex-wrap">
           <div>
-            <div className="font-semibold text-ink dark:text-bone text-sm">Fresh start (Restart ServerHub)</div>
-            <div className="text-muted dark:text-fog text-xs mt-0.5">Copy host command to cleanly restart the bridge container.</div>
+            <div className="font-semibold text-ink dark:text-bone text-sm">Restart ServerHub</div>
+            <div className="text-muted dark:text-fog text-xs mt-0.5">Copy host command to restart the ServerHub container.</div>
           </div>
           <button
             className="inline-flex items-center gap-2 rounded-input text-[13px] font-medium px-4 py-2 cursor-pointer border border-brick text-brick hover:bg-brick hover:text-white transition-colors"

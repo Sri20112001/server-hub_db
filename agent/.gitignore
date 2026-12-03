@@ -1,6 +1,7 @@
 serverhub-agent
 serverhub-agent.exe
 tmp/
+dist/
 *.exe
 *.test
 *.out

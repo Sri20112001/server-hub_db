@@ -63,7 +63,7 @@ export function DeployProgress({
     <Modal onClose={onClose}>
       <div className="flex items-center gap-2 flex-wrap mb-1">
         <Rocket size={16} />
-        <h3 className="text-[18px]">Dispatching {projectName}</h3>
+        <h3 className="text-[18px]">Deploying {projectName}</h3>
       </div>
       <p className="text-muted dark:text-fog text-[13px] mb-4 font-mono">
         {operationId}
@@ -109,7 +109,7 @@ export function DeployProgress({
 
       {terminal && !failed && (
         <div className="bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-900 text-green-800 dark:text-green-200 rounded-input px-3 py-2.5 text-[13px] mt-4">
-          Complete — ship is sailing.
+          Complete — deployment succeeded.
         </div>
       )}
 
@@ -122,7 +122,7 @@ export function DeployProgress({
         <button
           className="inline-flex items-center gap-2 rounded-input text-[13px] font-medium px-4 py-2 cursor-pointer border border-transparent whitespace-nowrap transition-colors duration-150 disabled:opacity-55 disabled:cursor-not-allowed bg-white dark:bg-panel border-line dark:border-edge text-ink dark:text-bone hover:bg-paper dark:hover:bg-emboss"
           onClick={() => {
-            if (!terminal) pushToast("Dispatch continues in the background.");
+            if (!terminal) pushToast("Deployment continues in the background.");
             onClose();
           }}
         >

@@ -48,7 +48,7 @@ export function LogsViewer({ container }: { container: string }) {
       setLines((prev) => [...prev.slice(-MAX_LINES), ...chunk].slice(-MAX_LINES));
     };
     es.onerror = () => {
-      setError("Stream interrupted — the shipyard may be unreachable. Resume to retry.");
+      setError("Stream interrupted — the server may be unreachable. Resume to retry.");
       es.close();
     };
     return () => {

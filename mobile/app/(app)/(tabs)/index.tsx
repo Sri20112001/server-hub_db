@@ -43,7 +43,7 @@ export default function DashboardScreen() {
             Server Hub
           </Text>
           <Text className="text-fog text-[11px] font-mono">
-            {greeting()}, {user?.username ?? "Captain"}
+            {greeting()}, {user?.username ?? "Admin"}
           </Text>
         </View>
         <TouchableOpacity
@@ -93,13 +93,13 @@ export default function DashboardScreen() {
             <View className="flex-row gap-3 mb-4">
               <View className="flex-1 bg-panel border border-edge rounded-card p-4">
                 <Text className="text-[10px] font-semibold uppercase tracking-widest text-fog mb-1">
-                  Fleet
+                  Projects
                 </Text>
                 <Text className="font-head font-bold text-[28px] text-bone">
                   {data.counts.projects}
                 </Text>
                 <Text className="font-mono text-[11px] text-fog">
-                  {data.counts.services} stations
+                  {data.counts.services} services
                 </Text>
               </View>
               <View className="flex-1 bg-panel border border-edge rounded-card p-4">
@@ -109,19 +109,19 @@ export default function DashboardScreen() {
                 <View className="flex-row items-center gap-1.5 mb-0.5">
                   <View className="w-1.5 h-1.5 rounded-full bg-moss" />
                   <Text className="font-mono text-[12px] text-bone">
-                    {data.counts.healthy} sailing
+                    {data.counts.healthy} healthy
                   </Text>
                 </View>
                 <View className="flex-row items-center gap-1.5 mb-0.5">
                   <View className="w-1.5 h-1.5 rounded-full bg-status-amber" />
                   <Text className="font-mono text-[12px] text-bone">
-                    {data.counts.degraded} choppy
+                    {data.counts.degraded} degraded
                   </Text>
                 </View>
                 <View className="flex-row items-center gap-1.5">
                   <View className="w-1.5 h-1.5 rounded-full bg-brick" />
                   <Text className="font-mono text-[12px] text-bone">
-                    {data.counts.down} lost
+                    {data.counts.down} down
                   </Text>
                 </View>
               </View>
@@ -184,7 +184,7 @@ export default function DashboardScreen() {
                 </Text>
                 <Text className="font-mono text-[11px] text-fog">·</Text>
                 <Text className="font-mono text-[11px] text-fog">
-                  Shipyard
+                  Docker
                 </Text>
                 {data.dockerAvailable ? (
                   <Check size={12} color={colors.moss} />
@@ -197,12 +197,12 @@ export default function DashboardScreen() {
             {/* Fleet preview */}
             <View className="flex-row items-center justify-between mb-3">
               <Text className="font-head font-bold text-[18px] text-bone">
-                Fleet
+                Projects
               </Text>
               <TouchableOpacity
                 onPress={() => router.navigate("/(app)/(tabs)/fleet")}
                 accessibilityRole="button"
-                accessibilityLabel="View all ships"
+                accessibilityLabel="View all projects"
               >
                 <View className="flex-row items-center gap-0.5">
                   <Text className="text-ember text-[13px] font-mono">
@@ -215,7 +215,7 @@ export default function DashboardScreen() {
 
             {data.projects.length === 0 ? (
               <EmptyState
-                title="No ships in the fleet"
+                title="No projects registered"
                 hint="Register a project from the web console."
                 dark
               />

@@ -103,9 +103,9 @@ export function NetworkStatusWidget({ serverOnline }: { serverOnline: boolean })
       {open && (
         <div className="absolute right-0 top-11 z-50 w-56 max-w-[calc(100vw-2rem)] rounded-xl bg-white dark:bg-panel border border-line dark:border-edge shadow-xl p-3 flex flex-col gap-2 font-mono text-xs backdrop-blur-xl animate-in fade-in zoom-in-95">
           <div className="flex items-center justify-between pb-1.5 border-b border-line dark:border-edge text-[10px] text-muted dark:text-fog uppercase tracking-wider font-semibold">
-            <span>Link Telemetry</span>
+            <span>Connection</span>
             <span className={isHealthy ? "text-moss font-bold" : "text-brick font-bold"}>
-              {isHealthy ? "Connected" : "Severed"}
+              {isHealthy ? "Connected" : "Offline"}
             </span>
           </div>
 
@@ -129,7 +129,7 @@ export function NetworkStatusWidget({ serverOnline }: { serverOnline: boolean })
             <div className="flex items-center justify-between">
               <span className="text-muted dark:text-fog">Server:</span>
               <span className={serverOnline ? "text-moss font-medium" : "text-brick font-medium"}>
-                {serverOnline ? "Sync" : "Offline"}
+                {serverOnline ? "Online" : "Offline"}
               </span>
             </div>
           </div>
@@ -177,10 +177,10 @@ export function DeckMenu({
     setOpen(false);
     try {
       await logout();
-      pushToast("Signed out. Fair winds.");
+      pushToast("Signed out.");
       nav("/login");
     } catch {
-      pushToast("Signed out. Fair winds.");
+      pushToast("Signed out.");
       nav("/login");
     }
   };
@@ -213,7 +213,7 @@ export function DeckMenu({
 
         {/* Username */}
         <span className="font-mono text-xs text-ink dark:text-bone hidden lg:inline font-medium">
-          {user?.username ?? "Captain"}
+          {user?.username ?? "Admin"}
         </span>
 
         <ChevronDown
@@ -231,7 +231,7 @@ export function DeckMenu({
           <div className="px-2 py-1.5 flex items-center justify-between">
             <div className="min-w-0">
               <div className="font-mono font-semibold text-ink dark:text-bone truncate">
-                {user?.username ?? "Captain"}
+                {user?.username ?? "Admin"}
               </div>
               <div className="text-[10px] text-muted dark:text-fog font-mono uppercase tracking-wider">
                 {user?.role ?? "Operator"}
