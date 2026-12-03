@@ -29,7 +29,7 @@ function Protected({ children }: { children: React.ReactNode }) {
 }
 
 export function AppRouter() {
-  const [online, setOnline] = useState(true);
+  const [, setOnline] = useState(true);
   const router = createBrowserRouter(
     [
       {
@@ -42,7 +42,7 @@ export function AppRouter() {
           },
           {
             path: "",
-            element: <AppShell online={online} />,
+            element: <AppShell />,
             children: [
               {
                 index: true,

@@ -22,7 +22,7 @@ import { CommandPalette } from "./CommandPalette";
 
 /* ---------- app shell ---------- */
 
-export function AppShell({ online: _online }: { online: boolean }) {
+export function AppShell() {
   const nav = useNavigate();
   const loc = useLocation();
   const { theme, setTheme } = useTheme();
